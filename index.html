@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>测你骨子里是南方还是北方人格 · 测个究竟</title>
-<meta name="description" content="吃饭洗澡说话待客，二十四道小题测你骨子里是南方还是北方人格，落点刻在南北刻度尺上。">
+<meta name="description" content="吃饭说话待客过日子，二十四道小题测你骨子里是南方还是北方人格，落点刻在南北刻度尺上。">
 <meta property="og:title" content="测你骨子里是南方还是北方人格 · 测个究竟">
 <meta property="og:description" content="二十四道小题，测你的南北人格落点。">
 <meta property="og:type" content="website">
@@ -362,7 +362,7 @@
 .cg-rite--tear .cg-rite__part::after { display: none; }
 </style>
 <style>
-:root{--cg-paper:#f3ead6;--cg-tooth-strength:.22;--north:#a84834;--south:#2c5442;--cg-serif:"Songti SC","STSong","SimSun",serif}
+:root{--theme:#7a6f5e;--theme-soft:#f3ead6;--cg-paper:#f3ead6;--cg-tooth-strength:.22;--north:#a84834;--south:#2c5442;--cg-serif:"Songti SC","STSong","SimSun",serif}
 *{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--cg-ink,#2b2620)}
 .wrap{max-width:560px;margin:0 auto;padding:24px 24px 48px;min-height:100vh}
 .brand{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.3em;color:#7a6f5e}
@@ -385,6 +385,20 @@ h1{font-family:var(--cg-serif);font-size:34px;line-height:1.35;margin:28px 0 12p
 .pin{position:absolute;top:-9px;width:3px;height:30px;background:#2b2620}
 .pin:after{content:"你";position:absolute;top:-24px;left:-7px;font-size:13px;font-weight:700}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:#7a6f5e;margin-top:8px}
+
+.honor{display:inline-block;background:var(--theme-soft);color:var(--theme);border:1px solid var(--theme);border-radius:999px;padding:6px 16px;font-weight:700;letter-spacing:.1em;margin:2px 0 10px;font-size:15px}
+.rname{border-left:6px solid var(--theme);padding-left:14px}
+#result .dim{color:var(--theme)}
+.contrast{border-left:4px solid var(--theme);background:var(--theme-soft);padding:12px 16px;line-height:1.8;margin:16px 0;font-size:15px}
+.pair{display:flex;gap:12px;margin:16px 0}
+.pair>div{flex:1;border:1px solid #d8cbb2;padding:12px 14px;line-height:1.7;font-size:14px;background:rgba(255,255,255,.35)}
+.pair b{display:block;color:var(--theme);letter-spacing:.2em;margin-bottom:6px;font-size:13px}
+.sharebox{border:1px dashed var(--theme);background:var(--theme-soft);padding:16px;margin:16px 0;line-height:1.8}
+.sharebox .lab{font-size:12px;letter-spacing:.3em;color:var(--theme)}
+.sharebox .quote{font-family:var(--cg-serif);font-size:20px;line-height:1.6;margin:6px 0}
+.sharebox .ask{font-size:15px;color:#5d5344}
+#copyShare{margin-top:10px}
+@media(max-width:400px){.pair{flex-direction:column}}
 canvas{width:100%;border:1px solid #d8cbb2;margin:16px 0}
 .hidden{display:none}
 progress{width:100%}
@@ -395,7 +409,7 @@ progress{width:100%}
 <div class="brand"><span>测个究竟</span><span>南北对照册</span></div>
 <section id="cover">
 <h1>测你骨子里是南方还是北方人格</h1>
-<p class="sub">吃饭、洗澡、说话、待客——习惯早就把你出卖了。二十四道小题，看你的落点刻在南北刻度尺的哪一格。</p>
+<p class="sub">吃饭、说话、待客、过日子——习惯早就把你出卖了。二十四道小题，看你的落点刻在南北刻度尺的哪一格。</p>
 <img class="cover" src="assets/cover.webp" alt="南北对照地图册插画">
 <button class="cg-cta" id="start">翻开对照册</button>
 <p class="meta">答题进度只暂存在本机浏览器，可随时清除；不收集任何数据。</p>
@@ -409,10 +423,13 @@ progress{width:100%}
 <section id="result" class="hidden">
 <p class="dim">你的落点</p>
 <img class="cover" id="rimg" alt="结果插画">
-<h2 class="rname" id="rname"></h2><p class="rtag" id="rtag"></p>
+<h2 class="rname" id="rname"></h2><p class="honor" id="honor"></p><p class="rtag" id="rtag"></p>
 <div class="scale"><div class="bar"><div class="pin" id="pin"></div></div>
 <div class="ends"><span>北方</span><span>分界</span><span>南方</span></div></div>
 <p class="rlong" id="rlong"></p><p class="subtag" id="subtag"></p>
+<p class="contrast" id="contrast"></p>
+<div class="pair"><div><b>最合拍</b><span id="match"></span></div><div><b>最不对付</b><span id="mismatch"></span></div></div>
+<div class="sharebox"><p class="lab">转发金句</p><p class="quote" id="quote"></p><p class="ask" id="ask"></p><button class="link" id="copyShare">复制金句和问题</button></div>
 <canvas id="card" width="900" height="1200"></canvas>
 <button class="cg-cta" id="save">保存分享卡</button>
 <div class="nav"><button class="cg-cta cg-cta--line" id="again">再测一次</button></div>
@@ -635,7 +652,7 @@ progress{width:100%}
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
-const DATA={"questions": [{"dim": "吃", "q": "主食端上桌，你先夹？", "opts": [{"t": "面条馒头，管饱", "s": -2, "e": 0}, {"t": "面食多一点", "s": -1, "e": 0}, {"t": "米饭多一点", "s": 1, "e": 0}, {"t": "米饭，顿顿不能少", "s": 2, "e": 0}]}, {"dim": "吃", "q": "一碗汤面，你怎么吃？", "opts": [{"t": "大口吸溜，趁热", "s": -2, "e": 0}, {"t": "配蒜才完整", "s": -1, "e": 0}, {"t": "先喝口汤", "s": 1, "e": 0}, {"t": "小口慢品，讲究", "s": 2, "e": 0}]}, {"dim": "吃", "q": "朋友请客点菜，你？", "opts": [{"t": "大菜硬菜先上", "s": -2, "e": 0}, {"t": "量大管饱最重要", "s": -1, "e": 0}, {"t": "荤素搭配着来", "s": 1, "e": 0}, {"t": "时令小炒最对味", "s": 2, "e": 0}]}, {"dim": "吃", "q": "口味上你更偏？", "opts": [{"t": "咸香下饭", "s": -2, "e": 0}, {"t": "酱香浓一点", "s": -1, "e": 0}, {"t": "清淡鲜一点", "s": 1, "e": 0}, {"t": "鲜甜细腻", "s": 2, "e": 0}]}, {"dim": "吃", "q": "早餐你更想吃？", "opts": [{"t": "油条豆浆管饱", "s": -2, "e": 0}, {"t": "包子配粥", "s": -1, "e": 0}, {"t": "小馄饨一碗", "s": 1, "e": 0}, {"t": "精致小点慢慢吃", "s": 2, "e": 0}]}, {"dim": "吃", "q": "饭桌上剩菜了，你？", "opts": [{"t": "打包，绝不浪费", "s": -2, "e": 0}, {"t": "劝大家再吃点", "s": -1, "e": 0}, {"t": "适量就好", "s": 1, "e": 0}, {"t": "宁少勿多", "s": 2, "e": 0}]}, {"dim": "住", "q": "天冷了，你先想到？", "opts": [{"t": "开暖气，屋里如春", "s": -2, "e": 0}, {"t": "添厚衣扛一扛", "s": -1, "e": 0}, {"t": "喝热水暖手", "s": 1, "e": 0}, {"t": "电热毯加空调", "s": 2, "e": 0}]}, {"dim": "住", "q": "洗澡这件事，你是？", "opts": [{"t": "隔天洗，省事", "s": -2, "e": 0}, {"t": "看天冷不冷", "s": -1, "e": 0}, {"t": "基本天天洗", "s": 1, "e": 0}, {"t": "一天不洗难受", "s": 2, "e": 0}]}, {"dim": "住", "q": "下雨天出门，你？", "opts": [{"t": "小雨不打伞", "s": -2, "e": 0}, {"t": "戴帽子就行", "s": -1, "e": 0}, {"t": "带把伞备用", "s": 1, "e": 0}, {"t": "伞和鞋套齐全", "s": 2, "e": 0}]}, {"dim": "住", "q": "夏天纳凉靠什么？", "opts": [{"t": "空调开足，盖被睡", "s": -2, "e": 0}, {"t": "风扇对着吹", "s": -1, "e": 0}, {"t": "空调加除湿", "s": 1, "e": 0}, {"t": "凉席竹席才舒服", "s": 2, "e": 0}]}, {"dim": "住", "q": "家里囤货习惯是？", "opts": [{"t": "一次囤够一冬天", "s": -2, "e": 0}, {"t": "大包装划算", "s": -1, "e": 0}, {"t": "少量多次买新鲜", "s": 1, "e": 0}, {"t": "现吃现买最讲究", "s": 2, "e": 0}]}, {"dim": "住", "q": "阳台你更想放？", "opts": [{"t": "囤的菜和杂物", "s": -2, "e": 0}, {"t": "晾一排衣服", "s": -1, "e": 0}, {"t": "几盆花草", "s": 1, "e": 0}, {"t": "小茶桌慢慢坐", "s": 2, "e": 0}]}, {"dim": "说", "q": "有话想说，你通常？", "opts": [{"t": "直接说，不绕弯", "s": -2, "e": 1}, {"t": "先说结论", "s": -1, "e": 1}, {"t": "看关系再开口", "s": 1, "e": -1}, {"t": "绕个弯才安心", "s": 2, "e": -1}]}, {"dim": "说", "q": "夸人时你会？", "opts": [{"t": "当面大声夸", "s": -2, "e": 1}, {"t": "拍肩说不错", "s": -1, "e": 1}, {"t": "私下悄悄说", "s": 1, "e": -1}, {"t": "用行动表示", "s": 2, "e": -1}]}, {"dim": "说", "q": "被误会了，你？", "opts": [{"t": "马上说清楚", "s": -2, "e": 1}, {"t": "找机会解释", "s": -1, "e": 1}, {"t": "先忍一忍", "s": 1, "e": -1}, {"t": "清者自清", "s": 2, "e": -1}]}, {"dim": "说", "q": "开玩笑的尺度是？", "opts": [{"t": "越损越亲", "s": -2, "e": 1}, {"t": "熟人随便开", "s": -1, "e": 1}, {"t": "点到为止", "s": 1, "e": -1}, {"t": "怕伤人，很克制", "s": 2, "e": -1}]}, {"dim": "说", "q": "称呼长辈朋友，你？", "opts": [{"t": "大哥大姐喊起来", "s": -2, "e": 1}, {"t": "直呼其名也行", "s": -1, "e": 1}, {"t": "老师前辈更稳", "s": 1, "e": -1}, {"t": "礼数周全最重要", "s": 2, "e": -1}]}, {"dim": "说", "q": "聊天冷场了，你？", "opts": [{"t": "我来热场子", "s": -2, "e": 1}, {"t": "讲个段子", "s": -1, "e": 1}, {"t": "安静听也挺好", "s": 1, "e": -1}, {"t": "找个借口先撤", "s": 2, "e": -1}]}, {"dim": "处", "q": "朋友来家里，你先忙？", "opts": [{"t": "做一桌菜招呼", "s": -2, "e": 0}, {"t": "水果零食摆满", "s": -1, "e": 0}, {"t": "泡壶茶慢慢聊", "s": 1, "e": 0}, {"t": "带去常去小馆", "s": 2, "e": 0}]}, {"dim": "处", "q": "请客吃饭的习惯是？", "opts": [{"t": "我请，谁抢跟谁急", "s": -2, "e": 1}, {"t": "轮流请才长久", "s": -1, "e": 0}, {"t": "AA更自在", "s": 1, "e": 0}, {"t": "精致小聚就好", "s": 2, "e": -1}]}, {"dim": "处", "q": "和朋友的距离感是？", "opts": [{"t": "勾肩搭背不分你我", "s": -2, "e": 0}, {"t": "常串门才亲", "s": -1, "e": 0}, {"t": "各有空间更舒服", "s": 1, "e": 0}, {"t": "君子之交淡如水", "s": 2, "e": 0}]}, {"dim": "处", "q": "邻里相处你更像？", "opts": [{"t": "见面唠半天", "s": -2, "e": 0}, {"t": "互相搭把手", "s": -1, "e": 0}, {"t": "点头之交", "s": 1, "e": 0}, {"t": "互不打扰最好", "s": 2, "e": 0}]}, {"dim": "处", "q": "送礼你更看重？", "opts": [{"t": "实在管用", "s": -2, "e": 0}, {"t": "量大体面", "s": -1, "e": 0}, {"t": "投其所好", "s": 1, "e": 0}, {"t": "包装心意都要", "s": 2, "e": 0}]}, {"dim": "处", "q": "答应帮忙后发现难，你？", "opts": [{"t": "硬着头皮也办成", "s": -2, "e": 1}, {"t": "先试试再说", "s": -1, "e": 1}, {"t": "委婉说明难处", "s": 1, "e": -1}, {"t": "找个理由推掉", "s": 2, "e": -1}]}], "results": [{"name": "纯正北方人格", "tag": "大开大合，话说在明处，饭要吃饱、事要办利索。", "img": "assets/result-north.webp", "long": "你的日子过得敞亮：吃饭要管饱，说话不绕弯，朋友来了先把桌子摆满。天冷不怕，屋里暖和就行；事情来了不躲，能办就办、办就办利索。别人觉得你直，其实你只是不喜欢把简单的事情弄复杂。你的热情是明火，暖得快，也照得亮。", "direct": "直来直去的北方派：心里想什么，嘴上就说什么，痛快。", "indirect": "外粗内细的北方派：架势大开大合，心思其实很体贴。", "share": "大开大合，话说在明处。"}, {"name": "偏北的北方人格", "tag": "骨子里是北方的，偶尔露出细腻讲究的一面。", "img": "assets/result-northish.webp", "long": "你骨子里是北方的底子：重情义、讲实在、待人热络。但你又比纯北方派多了一点细腻，点菜会顾及每个人的口味，说话前会想一想分寸。朋友跟你相处不累，因为你既有热乎气，又不让人有压力，是南北朋友都处得来的那种人。", "direct": "直爽里带分寸：有话直说，但从不伤人。", "indirect": "热络里藏细腻：场面撑得住，心思也周到。", "share": "骨子里北方，偶尔细腻。"}, {"name": "南北中间人格", "tag": "哪边都沾一点，是朋友圈里的南北翻译官。", "img": "assets/result-middle.webp", "long": "你是最难被归类的那种人：面条米饭都吃，暖气空调都行，热闹能融入，安静也待得住。北方朋友觉得你细腻，南方朋友觉得你爽快。你像一条大河的渡口，两边的风俗在你这里都能通航。朋友圈里南北吵起来时，最后都看向你——翻译官本官。", "direct": "中间派的直球选手：立场灵活，表达干脆。", "indirect": "中间派的和事佬：谁的话都听得懂，谁的面子都顾得上。", "share": "哪边都沾一点，南北翻译官。"}, {"name": "偏南的南方人格", "tag": "温润细致，但关键时刻有股不服输的劲。", "img": "assets/result-southish.webp", "long": "你的生活讲究质感：吃饭要对味，住处要舒服，说话留三分余地。但别以为你只是温润，关键时刻你有股不服输的劲，认定的事会默默做到极致。你待人温和却有边界，朋友越相处越觉得你靠谱，是那种细水长流型的长情选手。", "direct": "温润但有主见：说话柔和，立场清楚。", "indirect": "含蓄而坚定：不声张，但心里有杆秤。", "share": "温润细致，关键时刻不服输。"}, {"name": "纯正南方人格", "tag": "精致讲究，情绪和口味都偏爱细水长流。", "img": "assets/result-south.webp", "long": "你把日子过成了作品：口味要鲜，衣着要净，情绪要稳。天热有凉席，天冷有热汤，朋友小聚不在人多，在对味。你说话委婉不是没主见，是懂得给彼此留体面。你的讲究不是矫情，是对生活认真——细水长流，越品越有滋味。", "direct": "精致里的直率：讲究归讲究，心意从不藏着。", "indirect": "含蓄的南方派：话说三分，情意十分。", "share": "精致讲究，细水长流。"}]};
+const DATA={"questions": [{"dim": "吃", "q": "周末在家做一桌菜，主食你最先端上桌的是？", "opts": [{"t": "一碗米饭，顿顿不能少", "s": 2, "e": 0}, {"t": "面条馒头，管饱最重要", "s": -2, "e": 0}, {"t": "米饭多一点，面食也备着", "s": 1, "e": 0}, {"t": "面食多一点，米饭配着", "s": -1, "e": 0}]}, {"dim": "吃", "q": "加班到深夜，楼下小馆来一碗汤面，你会？", "opts": [{"t": "大口吸溜，趁热吃完", "s": -2, "e": 0}, {"t": "先喝口汤，再慢慢吃面", "s": 1, "e": 0}, {"t": "小口慢品，讲究个滋味", "s": 2, "e": 0}, {"t": "配上两瓣蒜才算完整", "s": -1, "e": 0}]}, {"dim": "吃", "q": "朋友请客让你点菜，菜单递到你手里，你先看？", "opts": [{"t": "时令小炒，最对时节", "s": 2, "e": 0}, {"t": "荤素搭配着来，均衡", "s": 1, "e": 0}, {"t": "大菜硬菜先上，镇场面", "s": -2, "e": 0}, {"t": "量大管饱最重要", "s": -1, "e": 0}]}, {"dim": "吃", "q": "新开的馆子口味有四种，你扫一眼菜单会选？", "opts": [{"t": "酱香浓一点的", "s": -1, "e": 0}, {"t": "鲜甜细腻的", "s": 2, "e": 0}, {"t": "咸香下饭的", "s": -2, "e": 0}, {"t": "清淡鲜一点的", "s": 1, "e": 0}]}, {"dim": "吃", "q": "周六睡到自然醒，楼下早餐摊你最想点？", "opts": [{"t": "小馄饨一碗，热乎乎", "s": 1, "e": 0}, {"t": "油条豆浆，管饱", "s": -2, "e": 0}, {"t": "精致小点，慢慢吃", "s": 2, "e": 0}, {"t": "包子配粥，实在", "s": -1, "e": 0}]}, {"dim": "吃", "q": "朋友临时说还要再来两个人吃饭，你会怎么加菜？", "opts": [{"t": "加一道大家都能分着吃的大菜", "s": -2, "e": 0}, {"t": "添两份小菜，口味尽量不同", "s": 1, "e": 0}, {"t": "问问新来的朋友想吃什么，再单独点", "s": 2, "e": 0}, {"t": "先把主食和热菜的量补足", "s": -1, "e": 0}]}, {"dim": "住", "q": "入冬第一场寒潮来了，你回家第一件事是？", "opts": [{"t": "电热毯开好，空调也打开", "s": 2, "e": 0}, {"t": "添件厚衣，扛一扛就过去", "s": -1, "e": 0}, {"t": "开暖气，屋里要如春", "s": -2, "e": 0}, {"t": "倒杯热水，先暖暖手", "s": 1, "e": 0}]}, {"dim": "住", "q": "降温那天回到家，你最期待哪一种舒服？", "opts": [{"t": "换上厚实的家居服", "s": -1, "e": 0}, {"t": "洗完热水澡，换上轻软的睡衣", "s": 2, "e": 0}, {"t": "窝进暖烘烘的被子里", "s": -2, "e": 0}, {"t": "捧着一杯热饮坐一会儿", "s": 1, "e": 0}]}, {"dim": "住", "q": "出门前天阴沉沉的，像是要下雨，你会？", "opts": [{"t": "伞和鞋套都带齐全", "s": 2, "e": 0}, {"t": "带把伞备用，有备无患", "s": 1, "e": 0}, {"t": "小雨而已，不用打伞", "s": -2, "e": 0}, {"t": "戴个帽子就行", "s": -1, "e": 0}]}, {"dim": "住", "q": "盛夏夜里热得睡不着，你的纳凉方式是？", "opts": [{"t": "空调开足，盖着被子睡", "s": -2, "e": 0}, {"t": "凉席竹席才舒服", "s": 2, "e": 0}, {"t": "风扇对着吹就够了", "s": -1, "e": 0}, {"t": "空调加除湿，清清爽爽", "s": 1, "e": 0}]}, {"dim": "住", "q": "入冬前备接下来一段日子的吃食，你更像哪一种？", "opts": [{"t": "少量多次，总买新鲜的", "s": 1, "e": 0}, {"t": "一次囤够，储物角堆得满满的", "s": -2, "e": 0}, {"t": "现吃现买，讲究个新鲜", "s": 2, "e": 0}, {"t": "大包装划算，多拿几份放着", "s": -1, "e": 0}]}, {"dim": "住", "q": "新房有个小阳台，你最想把它布置成？", "opts": [{"t": "囤菜和杂物的储物角", "s": -2, "e": 0}, {"t": "几盆花草，绿意盎然", "s": 1, "e": 0}, {"t": "晾一排衣服，阳光晒透", "s": -1, "e": 0}, {"t": "小茶桌，慢慢坐着喝茶", "s": 2, "e": 0}]}, {"dim": "说", "q": "朋友发来一张旅行计划表，你发现其中一天的安排可能根本来不及，你会怎么回？", "opts": [{"t": "我刚看了下地图，要不要一起再捋捋？", "s": 0, "e": -1}, {"t": "这天肯定赶不完，得删两个。", "s": 0, "e": 1}, {"t": "这天是不是安排得有点满呀？", "s": 0, "e": -1}, {"t": "最后两个地方二选一吧，路上至少一小时。", "s": 0, "e": 1}]}, {"dim": "说", "q": "朋友新换了发型问你好不好看，你会？", "opts": [{"t": "拍拍肩说一句不错", "s": 0, "e": 1}, {"t": "先看看他自己的反应，再挑合适的话说", "s": 0, "e": -1}, {"t": "当面大声夸，夸到他笑", "s": 0, "e": 1}, {"t": "私下悄悄说，更真诚", "s": 0, "e": -1}]}, {"dim": "说", "q": "被朋友误会了，心里有点委屈，你会？", "opts": [{"t": "清者自清，不必解释", "s": 0, "e": -1}, {"t": "马上说清楚，不留疙瘩", "s": 0, "e": 1}, {"t": "先忍一忍，等情绪过去", "s": 0, "e": -1}, {"t": "找个合适的机会解释", "s": 0, "e": 1}]}, {"dim": "说", "q": "老朋友聚会互相打趣，你开玩笑的尺度是？", "opts": [{"t": "熟人之间随便开", "s": 0, "e": 1}, {"t": "怕伤人，一直很克制", "s": 0, "e": -1}, {"t": "越损越亲，这才叫交情", "s": 0, "e": 1}, {"t": "点到为止，留有余地", "s": 0, "e": -1}]}, {"dim": "说", "q": "介绍一位长辈朋友给大家认识，你称呼他时？", "opts": [{"t": "礼数周全最重要", "s": 0, "e": -1}, {"t": "大哥大姐喊起来，亲热", "s": 0, "e": 1}, {"t": "直呼其名也行，不见外", "s": 0, "e": 1}, {"t": "叫老师前辈，更稳妥", "s": 0, "e": -1}]}, {"dim": "说", "q": "一桌人聊着聊着忽然冷场了，你通常会？", "opts": [{"t": "安静听着也挺好", "s": 0, "e": -1}, {"t": "我来热场子，抛个话题", "s": 0, "e": 1}, {"t": "找个借口先撤了", "s": 0, "e": -1}, {"t": "讲个段子逗大家笑", "s": 0, "e": 1}]}, {"dim": "处", "q": "朋友周末来家里做客，你提前会先忙什么？", "opts": [{"t": "泡壶茶，慢慢聊", "s": 1, "e": 0}, {"t": "做一桌菜好好招呼", "s": -2, "e": 0}, {"t": "带去常去的小馆子", "s": 2, "e": 0}, {"t": "水果零食摆满桌子", "s": -1, "e": 0}]}, {"dim": "处", "q": "一群朋友吃完饭，结账的时候你通常会？", "opts": [{"t": "AA更自在，谁也不欠谁", "s": 0, "e": 0}, {"t": "我请，谁抢跟谁急", "s": 0, "e": 1}, {"t": "先让一个人付，回去后再悄悄转自己的那份", "s": 0, "e": -1}, {"t": "轮流请才长久", "s": 0, "e": 0}]}, {"dim": "处", "q": "和好朋友一周没联系了，周末你通常会？", "opts": [{"t": "路过他家顺手敲门聊聊", "s": -1, "e": 0}, {"t": "发条消息，约个安静小聚", "s": 2, "e": 0}, {"t": "直接约他出来吃顿热闹的", "s": -2, "e": 0}, {"t": "各自忙完，再慢慢约时间", "s": 1, "e": 0}]}, {"dim": "处", "q": "住在同一个小区，邻里之间你更像哪种？", "opts": [{"t": "互不打扰最好", "s": 2, "e": 0}, {"t": "见面能唠上半天", "s": -2, "e": 0}, {"t": "点头之交，礼貌就好", "s": 1, "e": 0}, {"t": "互相搭把手，有事招呼", "s": -1, "e": 0}]}, {"dim": "处", "q": "朋友过生日挑礼物，你最看重的是哪一点？", "opts": [{"t": "投其所好，送到心坎里", "s": 1, "e": 0}, {"t": "实在管用，天天用得上", "s": -2, "e": 0}, {"t": "包装心意都要到位", "s": 2, "e": 0}, {"t": "量大体面，拿得出手", "s": -1, "e": 0}]}, {"dim": "处", "q": "帮朋友搬家，到了现场发现东西比预计多了一倍，你会先怎么跟他说？", "opts": [{"t": "咱们是不是得再想个省力的办法？", "s": 0, "e": -1}, {"t": "这点人不够，我再叫两个人来。", "s": 0, "e": 1}, {"t": "要不先把大件分出来，看看怎么安排？", "s": 0, "e": -1}, {"t": "先搬能搬的，剩下的我来联系车。", "s": 0, "e": 1}]}], "results": [{"name": "浓浓北方派", "honor": "大开大合本尊", "theme": "#a84834", "soft": "#f7e9e2", "tag": "日子过得敞亮，朋友来了先把桌子摆满。", "img": "assets/result-north.webp", "long": "朋友来你家，常常还没坐稳，桌上已经摆满了：主食管饱，硬菜镇场，水果零食一样不少。天冷你更在意屋里暖不暖和；朋友临时多来两个人，你也愿意把菜加足。别人觉得你热闹，其实你只是喜欢把场面安排得热热闹闹——吃要吃饱，聚要聚得尽兴。", "contrast": "嘴上说着随便，点菜时往往已经把硬菜先安排上了。", "match": "浓浓南方派——一个爱热闹，一个爱讲究，挺合拍。", "mismatch": "另一个浓浓北方派——两桌硬菜，谁也不让谁先动筷。", "quote": "我招呼朋友，桌子先摆满。", "ask": "你身边最像我的人，干过什么让你服气的事？", "share": "我招呼朋友，桌子先摆满。"}, {"name": "偏北生活派", "honor": "热乎气与分寸感双修", "theme": "#c06a3a", "soft": "#f8eee3", "tag": "骨子里热乎，场面和细节都愿意顾一顾。", "img": "assets/result-northish.webp", "long": "你喜欢把场面安排得热热闹闹，也会在点菜时顺手问一句有没有人不吃香菜。你更愿意让朋友吃得省心：主食热菜量够，口味也尽量照顾到。待客你实在，挑礼物你也想着对方用不用得上。热乎气是你的底子，分寸感是你的习惯，南北朋友都容易跟你处得来。", "contrast": "场面愿意撑，细节也愿意顾，南北朋友都容易跟你处得来。", "match": "偏南生活派——热乎配温润，刚刚好。", "mismatch": "浓浓北方派——他桌上先摆满硬菜，你还惦记着时令小菜，一桌饭两种讲究。", "quote": "我骨子里热乎，表面上有分寸。", "ask": "你觉得自己离北方近一点，还是离中间近一点？说说理由。", "share": "我骨子里热乎，表面上有分寸。"}, {"name": "南北中间人格", "honor": "南北翻译官", "theme": "#8a7a4a", "soft": "#f4f0e0", "tag": "哪边都沾一点，是朋友圈里的南北翻译官。", "img": "assets/result-middle.webp", "long": "你是最难被归类的那种人：面条米饭都吃，暖气空调都行，热闹能融入，安静也待得住。北方朋友觉得你细腻，南方朋友觉得你实在。朋友圈里南北聊不拢时，常常都看向你——这句到底什么意思、那道菜到底怎么吃，你愿意帮忙翻译。你像一条大河的渡口，两边的风俗在你这里都容易通航。", "contrast": "面条米饭都吃，暖气空调都行，聊不拢时常常靠你翻译。", "match": "和谁都容易合拍——愿意当翻译，处处好通航。", "mismatch": "两个浓浓派同桌——你得全程当和事佬。", "quote": "我哪边都沾一点，处处好通航。", "ask": "你家饭桌上，主食到底谁说了算？", "share": "我哪边都沾一点，处处好通航。"}, {"name": "偏南生活派", "honor": "温润里的硬核派", "theme": "#4a7a5e", "soft": "#e9f2ec", "tag": "日子讲究质感，认定的事愿意认真对待。", "img": "assets/result-southish.webp", "long": "你的生活讲究质感：吃饭要对味，住处要舒服，朋友小聚挑能好好聊天的地方。但别以为你只是温润，认定的事你更愿意认真对待——挑礼物会多想想对方的喜好，答应帮忙前也习惯先想清楚再开口。朋友相处久了，容易觉得你靠谱，是那种细水长流型的长情选手。", "contrast": "日子讲究质感，做事愿意较真，温柔里带点认真。", "match": "偏北生活派——一个热乎，一个细腻。", "mismatch": "浓浓南方派——他讲究慢慢挑，你讲究对味就好，选馆子能讨论半天。", "quote": "我温润是表面，认真是底色。", "ask": "你是先被口味出卖，还是先被说话方式出卖？", "share": "我温润是表面，认真是底色。"}, {"name": "浓浓南方派", "honor": "细水长流生活家", "theme": "#2c5442", "soft": "#e4efe8", "tag": "日子里的小讲究，一样样都愿意讲究。", "img": "assets/result-south.webp", "long": "你挺在意日子里的小讲究：菜要合口味，衣服要穿得舒服，朋友小聚也得挑个能好好聊天的地方。天热有凉席，天冷有热汤，阳台上你想放一张小茶桌，挑礼物你也愿意多花点心思。你的讲究不是麻烦，是对生活认真——细水长流，越品越有滋味。", "contrast": "菜要合口味，茶要慢慢喝，日子过得像作品。", "match": "浓浓北方派——一个爱讲究，一个爱热闹。", "mismatch": "另一个浓浓南方派——两家小馆选哪家，能讨论一晚上。", "quote": "我讲究不是麻烦，是对生活认真。", "ask": "你生活里最讲究的一件小事是什么？说出来比一比。", "share": "我讲究不是麻烦，是对生活认真。"}], "exprTags": {"direct": "表达副标签：直来直去——重要的话，你更愿意当面说明白。", "indirect": "表达副标签：委婉含蓄——重要的话，你更愿意私下慢慢说。", "tie": "表达副标签：两种都沾——看场合，有时直说，有时留三分。"}, "exprLines": {"north": {"direct": "你连关心人都很直接，常常一句「到底怎么了」就坐到了对方旁边。", "indirect": "你喜欢把一桌人招呼得热热闹闹，真正关心谁的时候，却喜欢私下慢慢说。", "tie": "热闹场合你接得住话，重要的话你也会挑个合适的时机说。"}, "mid": {"direct": "立场灵活，表达干脆——翻译归翻译，自己的话不爱含糊。", "indirect": "你愿意听懂两边的话，也尽量顾着彼此面子，话常留三分余地。", "tie": "该直说时直说，该留白时留白，分寸全看对象。"}, "south": {"direct": "点菜要慢慢挑，重要的话倒是愿意一句说明白。", "indirect": "你习惯把话说得柔和一点，给对方留一个舒服的回应空间。", "tie": "讲究归讲究，心意你不爱藏着，只是说法看场合。"}}, "exprQuotes": {"north": {"direct": "我有话当面说，饭也要吃到饱。", "indirect": "我招呼人热热闹闹，心里话私下慢慢说。", "tie": "我热闹接得住，重要的话挑时机说。"}, "mid": {"direct": "我哪边都沾一点，自己的话不爱含糊。", "indirect": "我哪边都沾一点，话总给人留三分余地。", "tie": "我该直说时直说，该留白时留白。"}, "south": {"direct": "我点菜慢慢挑，重要的话愿意一句说明白。", "indirect": "我话说得柔和一点，是给彼此留体面。", "tie": "我讲究不将就，心意也不藏着。"}}};
 const KEY="north-south-progress-v1";
 let ans=JSON.parse(localStorage.getItem(KEY)||"[]");
 let i=Math.min(ans.length,23);
@@ -657,36 +674,62 @@ function render(){
  });
  $("prev").disabled=i===0;
 }
-function band(t){return t<=-24?0:t<=-10?1:t<=9?2:t<=23?3:4}
+function band(t){return t<=-17?0:t<=-7?1:t<=6?2:t<=16?3:4}
 function finish(){
  let total=0,expr=0;
  ans.forEach((a,j)=>{const o=DATA.questions[j].opts[a];total+=o.s;expr+=o.e});
- const r=DATA.results[band(total)];
- const direct=expr>=0;
+ const bi=band(total);
+ const r=DATA.results[bi];
+ const mode=expr>0?"direct":expr<0?"indirect":"tie";
+ const group=bi<=1?"north":bi===2?"mid":"south";
  $("rimg").src=r.img;$("rname").textContent=r.name;$("rtag").textContent=r.tag;
- $("rlong").textContent=r.long;$("subtag").textContent=direct?r.direct:r.indirect;
- const pct=Math.max(2,Math.min(98,(total+48)/96*100));
+ $("rlong").textContent=r.long+DATA.exprLines[group][mode];
+ $("subtag").textContent=DATA.exprTags[mode];
+ fillExtra(r,null,DATA.exprQuotes[group][mode]);
+ const pct=Math.max(2,Math.min(98,(total+32)/64*100));
  $("pin").style.left=pct+"%";
  show("result");
  if(window.CGJJPremium&&CGJJPremium.rite&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   try{CGJJPremium.rite({variant:"tear",seal:"分界",sealShape:"round",caption:"沿分界撕开"})}catch(e){}
  }
- drawCard(r,total,direct);
+ drawCard(r,total,mode);
+}
+
+let honorLabel="",copyText="";
+function fillExtra(r,honorText,quoteText){
+ document.documentElement.style.setProperty("--theme",r.theme);
+ document.documentElement.style.setProperty("--theme-soft",r.soft);
+ honorLabel=honorText||("称号 · "+r.honor);
+ $("honor").textContent=honorLabel;
+ $("contrast").textContent=r.contrast;
+ $("match").textContent=r.match;$("mismatch").textContent=r.mismatch;
+ $("quote").textContent=quoteText||r.quote;$("ask").textContent=r.ask;
+ copyText=(quoteText||r.quote)+" "+r.ask;
+}
+function wrapText(x,text,cx,y,maxW,lh){
+ let line="",yy=y;
+ for(const ch of text){
+  if(x.measureText(line+ch).width>maxW&&line){x.fillText(line,cx,yy);line=ch;yy+=lh}
+  else line+=ch;
+ }
+ if(line)x.fillText(line,cx,yy);
+ return yy;
 }
 function drawCard(r,total,direct){
  const c=$("card"),x=c.getContext("2d");
  x.fillStyle="#f3ead6";x.fillRect(0,0,900,1200);
- x.strokeStyle="#a84834";x.lineWidth=3;x.strokeRect(36,36,828,1128);
+ x.strokeStyle=r.theme;x.lineWidth=3;x.strokeRect(36,36,828,1128);
  x.fillStyle="#2b2620";x.textAlign="center";
  x.font="28px sans-serif";x.fillText("测 个 究 竟",450,110);
- x.font="bold 64px serif";x.fillText(r.name,450,300);
- x.font="32px sans-serif";x.fillText(r.share,450,380);
+ x.font="bold 64px serif";x.fillText(r.name,450,270);
+ x.font="bold 34px sans-serif";x.fillStyle=r.theme;x.fillText(honorLabel,450,340);x.fillStyle="#2b2620";
+ x.font="32px sans-serif";wrapText(x,copyText.split(" ")[0],450,405,720,42);
  const g=x.createLinearGradient(120,0,780,0);g.addColorStop(0,"#a84834");g.addColorStop(.5,"#d9c9a8");g.addColorStop(1,"#2c5442");
  x.fillStyle=g;x.fillRect(120,480,660,22);
- const px=120+Math.max(0,Math.min(1,(total+48)/96))*660;
+ const px=120+Math.max(0,Math.min(1,(total+32)/64))*660;
  x.fillStyle="#2b2620";x.fillRect(px-3,462,6,58);
  x.font="26px sans-serif";x.fillText("北方",140,550);x.fillText("南方",760,550);
- x.font="30px sans-serif";x.fillText(direct?"直来直去":"委婉含蓄",450,650);
+ x.font="30px sans-serif";x.fillText(direct==="direct"?"直来直去":direct==="indirect"?"委婉含蓄":"两种都沾",450,650);
  x.font="26px sans-serif";x.fillStyle="#7a6f5e";
  x.fillText("测你骨子里是南方还是北方人格",450,1050);
  const img=new Image();img.onload=()=>{x.drawImage(img,150,720,600,260)};img.src=r.img;
@@ -696,6 +739,12 @@ $("prev").onclick=()=>{if(i>0){i--;render()}};
 $("again").onclick=()=>{ans=[];i=0;save();show("quiz");render()};
 function clearAll(){localStorage.removeItem(KEY);ans=[];i=0;save();show("cover")}
 $("clear").onclick=clearAll;$("clear2").onclick=clearAll;
+$("copyShare").onclick=async()=>{
+ const btn=$("copyShare");
+ try{await navigator.clipboard.writeText(copyText)}
+ catch(e){const ta=document.createElement("textarea");ta.value=copyText;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
+ btn.textContent="已复制，去发给朋友吧";setTimeout(()=>btn.textContent="复制金句和问题",2000);
+};
 $("save").onclick=()=>{const a=document.createElement("a");a.download="南北人格.png";a.href=$("card").toDataURL("image/png");a.click()};
 save();
 </script>
